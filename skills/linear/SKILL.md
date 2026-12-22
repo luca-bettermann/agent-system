@@ -28,7 +28,10 @@ Backlog.
 ## State: to scope
 The custom state "To scope" (category Backlog).
 ## State: ready
-Todo.
+Todo. To start one, read it, its comments and its project, and close each
+blocker whose request is already merged. It can start when nobody works on
+it, every blocker is Done, and its project, if any, is Planned or In
+Progress.
 ## State: in progress
 In Progress; no In Review state.
 ## State: closed
@@ -52,12 +55,12 @@ Priority, then blockers.
 A comment starting with its kind in bold (`**Outcome**`, `**Verdict**`,
 `**Reason**`).
 ## Operation: tick a criterion
-`- [x]`, with a link to the result.
+`- [x]`.
 ## Operation: close
-Log the outcome or the reason with what the work found, set the state, then
-remove what the issue created (Created resources). A project closes the
-same way, by the agent that sees its last request accepted or is told to
-cancel it, else by the next `triage`.
+See that the Outcome, or the reason with what the work found, is logged,
+set the state, then remove what the issue created (Created resources). A
+project closes the same way, by the agent that sees its last request
+accepted or is told to cancel it, else by the next `triage`.
 ## Operation: retire
 GraphQL `issueArchive`, with the API key from the environment.
 
@@ -66,7 +69,7 @@ Every branch, worktree, folder, process, published page, instance or
 upload names its issue, or its project where several issues share it.
 
 - While that issue or project is open, only its agents touch it. Stop only
-  processes you started, by PID.
+  processes you started, by PID; report any other orphan to the person.
 - Whoever closes the issue (Done, Canceled or Duplicate) removes them all
   by exact name; shared ones go when the project closes. A process ends
   sooner, with the step or wait it serves. The issue itself stays, with

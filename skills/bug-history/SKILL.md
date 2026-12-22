@@ -11,4 +11,4 @@ metadata:
 # Bug history
 
 Read the closed bug tickets and fix commits of the part and group them by
-cause. Take each cause through step 3 of `diagnose`.
+cause. Take each cause through step 2 of `diagnose`.
