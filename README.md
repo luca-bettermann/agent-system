@@ -1,6 +1,6 @@
 # agent-system
 
-agent-system adapts [agent-harness](https://github.com/luca-bettermann/agent-harness) to a Markdown vault, Linear and Git: bucket seams for the three tools, workflow seams that say how issues are scoped, built and reviewed, and a few extra skills. Plain Markdown skills in the [Agent Skills](https://agentskills.io) format.
+agent-system adapts [agent-harness](https://github.com/luca-bettermann/agent-harness) to a vault of knowledge modules, Linear and Git: bucket seams for the three tools, workflow seams that say how issues are scoped, built and reviewed, and a few extra skills. Plain Markdown skills in the [Agent Skills](https://agentskills.io) format.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/system-layers-dark.svg">
@@ -17,11 +17,11 @@ In the folder your sessions start in, after agent-harness:
 npx skills@1.11.0 add luca-bettermann/agent-system -p -s '*'
 ```
 
-Then run the harness setup (`.agents/skills/harness/setup.md`) and name the bucket seams in the Buckets block, for example:
+Mount [knowledge-modules](https://github.com/luca-bettermann/knowledge-modules) in your vault first, as its README says: it defines the module format the `obsidian` seam points to. Then run the harness setup (`.agents/skills/harness/setup.md`) and name the bucket seams in the Buckets block, for example:
 
 ```
 ## Buckets
-- Knowledge: the vault `~/notes`, entry `index.md` (seams: obsidian)
+- Knowledge: the root module `~/notes`, mounting `knowledge-modules` and `group-wiki` (seams: obsidian)
 - Tasks: Linear team ENG (seams: linear)
 - Source: GitHub `me/...` (seams: git)
 ```
@@ -50,7 +50,9 @@ agent-system adds one level above the harness's ticket:
 Acceptance follows the target branch, as a rule you set:
 
 - an issue that belongs to a project merges into the project branch **automatically**, once its verdict is ready;
-- whatever merges into `main` (a project, or an issue that stands alone) is **accepted by you**, after `verify` checks it; for a project, against its goal and criteria, with its issues' verdicts as evidence.
+- whatever merges into `main` (a project, or an issue that stands alone) is **accepted by you**, after `verify` checks it; for a project, against its goal and criteria, with its issues' verdicts as evidence. While a result only you can give is pending, the request stays a draft.
+
+Whoever closes an issue or project removes what it created, whatever the result ([`linear`](skills/linear/SKILL.md), Created resources); a project branch goes only after its merge or the project's cancellation.
 
 ## Bucket seams
 
@@ -58,9 +60,9 @@ Picked by the Buckets block; each fills its bucket's slots.
 
 | Seam | Bucket | Says |
 | --- | --- | --- |
-| [`obsidian`](skills/obsidian/SKILL.md) | Knowledge | How a vault of Markdown pages with wikilinks is indexed and written. |
-| [`linear`](skills/linear/SKILL.md) | Tasks | How issues, projects and their states map onto Linear, and who owns what an agent creates. |
-| [`git`](skills/git/SKILL.md) | Source | How a branch and its pull or merge request carry a change request, who merges, and the Git rules. |
+| [`obsidian`](skills/obsidian/SKILL.md) | Knowledge | How a vault mounts knowledge modules, where to enter, and that each module's own rules win. |
+| [`linear`](skills/linear/SKILL.md) | Tasks | How issues, projects and their states map onto Linear, who closes them, and when what an agent creates is removed. |
+| [`git`](skills/git/SKILL.md) | Source | How a branch and its pull or merge request carry a change request, who merges, what goes when the ticket closes, and the Git rules. |
 
 ## Workflow seams
 
