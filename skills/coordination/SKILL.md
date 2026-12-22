@@ -9,9 +9,8 @@ license: MIT
 
 # Coordination
 
-- **Dispatch.** After each completion, start every ready ticket that nobody
-  works on and whose blockers are accepted, in the order the Tasks seam
-  sets.
+- **Dispatch.** After each completion, start every ready ticket that
+  can start, in order, both as the Tasks seam says.
 - **Brief.** `Implement <ticket>.`; anything specific to the run is a log
   entry on the ticket first.
 - **Hand-over.** Before the person sees a change request, read its

@@ -27,9 +27,9 @@ A worktree on the tracker's branch name for the ticket, from
 `project/<slug>` when the issue belongs to a project, otherwise from main;
 log the branch on the ticket. The first push opens a draft request
 `<ID>: <outcome>`. Its body, kept true for the latest version: the one
-view that shows the change best (pseudocode, a tree, a diagram), each
-agreed check with its result, and what merging could break and whether it
-can be undone.
+view that shows the change best (pseudocode, a tree, a diagram), what
+merging could break and whether it can be undone, and a link to the latest
+verdict.
 
 ## Operation: add a version
 A pushed commit; its SHA names the version. A pipeline job counts only
@@ -40,7 +40,7 @@ nothing.
 A comment naming the head SHA, the target branch's SHA it was tested on,
 the verdict and each criterion with its check and result; findings on lines
 as review threads. A ready verdict marks the request ready for review;
-until then, a person's pending result included, it stays a draft.
+until then it stays a draft.
 
 ## Operation: accept
 Into a project branch the agent merges, once the latest verdict is ready;
@@ -57,5 +57,7 @@ touches; its first merged issue opens the draft request
 ## When the ticket closes
 Close a request that was not merged, with the ticket's reason; it keeps
 the pushed commits. Then remove the worktree and the branch, local and
-remote. A project branch goes only once its request into main is merged,
-or closed because the project is canceled.
+remote. A project branch goes only once its request into main is merged.
+To cancel a project, first retarget what moved to another project, then
+close its requests and remove its branches and worktrees in every
+repository, also a branch that never had a request.

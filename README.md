@@ -44,13 +44,7 @@ To upgrade, run `npx skills@1.11.0 update -p --source luca-bettermann/agent-syst
   <img alt="Issues branch from their project branch and merge back into it automatically on a ready verdict; the project branch merges into main when you accept it. A standalone issue branches from main and merges when you accept it." src=".github/projects-light.svg">
 </picture>
 
-agent-system adds one level above the harness's ticket:
-
-- An **issue** is the ticket. It merges into its project's branch **automatically**, once its verdict is ready.
-- A **project** groups issues toward one goal, with its own criteria and a branch in each repository it touches.
-- Whatever merges into `main`, a project or an issue that stands alone, is **accepted by you**.
-
-[`linear`](skills/linear/SKILL.md) says what an issue and a project are and how they close; [`git`](skills/git/SKILL.md) how they branch and merge.
+The project is the one level agent-system adds above the harness's ticket. [`linear`](skills/linear/SKILL.md) says what an issue and a project are and how they close; [`git`](skills/git/SKILL.md) how they branch and merge.
 
 ## Bucket seams
 
