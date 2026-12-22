@@ -1,5 +1,5 @@
 ---
-name: coordinating
+name: coordination
 description: >-
   Rules for a coordinator running other agents, attended or autonomous.
   Use when dispatching builders or reviewers, keeping them moving, or
@@ -7,10 +7,11 @@ description: >-
 license: MIT
 ---
 
-# Coordinating
+# Coordination
 
-- **Dispatch.** After each completion, start every ready ticket in ticket
-  order.
+- **Dispatch.** After each completion, start every ready ticket that nobody
+  works on and whose blockers are accepted, in the order the Tasks seam
+  sets.
 - **Brief.** `Implement <ticket>.`; anything specific to the run is a log
   entry on the ticket first.
 - **Hand-over.** Before the person sees a change request, read its
@@ -37,5 +38,5 @@ license: MIT
   principles and logged words settle is decided and logged with what
   settled it; the first report on return lists every decision and open
   question. An unsettled question, an architecture change, the hard
-  limits, spend beyond what the person authorized and work outside the tickets wait for the
-  person, and only the work depending on them.
+  limits, spend beyond what the person authorized and work outside the
+  tickets wait for the person, and only the work depending on them.

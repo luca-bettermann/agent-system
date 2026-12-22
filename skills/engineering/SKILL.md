@@ -39,6 +39,7 @@ metadata:
   time, a count) and say what to do; ids only in details or the log.
 - **Module READMEs**: the concept, how its files work together, what is
   out of scope, what it depends on.
+- **A browser interface**: read `frontend` first.
 - **Boundaries** land with the check that fails when they are broken.
 - **Warnings.** A proof run ends without warnings, or the ticket says why
   one stays.

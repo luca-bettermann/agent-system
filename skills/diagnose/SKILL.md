@@ -1,5 +1,5 @@
 ---
-name: diagnosing-bugs
+name: diagnose
 description: >-
   Diagnose a bug or performance regression and decide whether to fix it at
   its source. Use when the user says "diagnose" or "debug this", or
@@ -7,7 +7,7 @@ description: >-
 license: MIT
 ---
 
-# Diagnosing bugs
+# Diagnose
 
 1. Reproduce it: one command that fails on the reported symptom. If none
    can be built, say what you tried and ask for what would reproduce it.

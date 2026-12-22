@@ -43,13 +43,9 @@ the outcome of a Backlog or To scope issue becomes a line there. At the
 workspace issue limit, run `triage` to consolidate first. Blockers are
 blocked-by relations.
 ## Operation: edit
-The description holds the outcome and, under
-`## Criteria (approved <date, time>)`, a checklist, each with its check.
-That stamp is the version a verdict names; it changes when the person
-approves changed criteria or checks, and stays when one is ticked. Add or
-remove single labels; never replace the set.
-## Operation: set state
-The assignee stays the accountable person.
+The description holds the outcome and the criteria as a checklist, each
+with its check. Add or remove single labels; never replace the set. The
+assignee stays the accountable person.
 ## Operation: set order
 Priority, then blockers.
 ## Operation: log entry
@@ -58,24 +54,22 @@ A comment starting with its kind in bold (`**Outcome**`, `**Verdict**`,
 ## Operation: tick a criterion
 `- [x]`, with a link to the result.
 ## Operation: close
-Log the outcome or the reason, set the state, then remove what the issue
-created (Created resources). A project closes the same way, by the agent
-that sees its last request accepted or is told to cancel it, else by the
-next `triage`.
+Log the outcome or the reason with what the work found, set the state, then
+remove what the issue created (Created resources). A project closes the
+same way, by the agent that sees its last request accepted or is told to
+cancel it, else by the next `triage`.
 ## Operation: retire
 GraphQL `issueArchive`, with the API key from the environment.
 
 ## Created resources
-Every branch, worktree, folder, process, page, instance or upload names
-its issue, or its project where several issues share it.
+Every branch, worktree, folder, process, published page, instance or
+upload names its issue, or its project where several issues share it.
 
 - While that issue or project is open, only its agents touch it. Stop only
   processes you started, by PID.
-- It goes when its issue closes (Done, Canceled or Duplicate), a shared
-  one when the project closes: removed by whoever closes, one by one by
-  exact name. A process ends sooner, with the step or wait it serves.
-- What `distill` still needs is named in the closing comment and goes
-  when the issue is retired.
+- Whoever closes the issue (Done, Canceled or Duplicate) removes them all
+  by exact name; shared ones go when the project closes. A process ends
+  sooner, with the step or wait it serves. The issue itself stays, with
+  its comments, documents and attachments, until it is retired.
 - `triage` starts from the resources that exist: those of a closed or
-  archived issue are removed, unless its closing comment keeps them; those
-  that name none are reported.
+  archived issue are removed, those that name none are reported.

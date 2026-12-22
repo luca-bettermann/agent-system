@@ -12,8 +12,8 @@ license: MIT
 A change request is a branch and its pull or merge request.
 
 ## Rules
-- Fetch before reading. Stage explicit paths; never `git add -A` in a
-  shared tree.
+- Fetch before reading, and read the remote branch. Stage explicit paths;
+  never `git add -A` in a shared tree.
 - Commits start with the ticket's identifier (`<ID>: <summary>`) and are
   pushed.
 - Never force-push, rewrite published history or discard another
@@ -38,10 +38,9 @@ nothing.
 
 ## Operation: post a verdict
 A comment naming the head SHA, the target branch's SHA it was tested on,
-the version of the criteria, the verdict and each criterion with its check
-and result; findings on lines as review threads. A ready verdict marks
-the request ready for review; until then, a person's pending result
-included, it stays a draft.
+the verdict and each criterion with its check and result; findings on lines
+as review threads. A ready verdict marks the request ready for review;
+until then, a person's pending result included, it stays a draft.
 
 ## Operation: accept
 Into a project branch the agent merges, once the latest verdict is ready;
@@ -56,7 +55,7 @@ touches; its first merged issue opens the draft request
 `<project>: <goal>` into main.
 
 ## When the ticket closes
-Commit and push what isn't yet, close a request that was not merged, with
-the ticket's reason (a closed request keeps its commits), then remove the
-worktree and the branch, local and remote. A project branch goes only once
-its request into main is merged, or closed because the project is canceled.
+Close a request that was not merged, with the ticket's reason; it keeps
+the pushed commits. Then remove the worktree and the branch, local and
+remote. A project branch goes only once its request into main is merged,
+or closed because the project is canceled.

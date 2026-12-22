@@ -7,6 +7,8 @@ agent-system adapts [agent-harness](https://github.com/luca-bettermann/agent-har
   <img alt="agent-system builds on agent-harness and defines an agentic ecosystem; the layer above, a lab, workgroup or project, is not defined here." src=".github/system-layers-light.svg">
 </picture>
 
+**Owns** how work is done in these tools: the seams and extras below. **Links to** agent-harness for the principles and workflows, and to [knowledge-modules](https://github.com/luca-bettermann/knowledge-modules) for the module format.
+
 agent-harness is the same for everyone. agent-system changes with the ecosystem. The layer above, `agent-<place>`, is yours: the folder's `AGENTS.md` with its Buckets block, people and hosts, and any seams of your own.
 
 ## Install
@@ -17,7 +19,7 @@ In the folder your sessions start in, after agent-harness:
 npx skills@1.11.0 add luca-bettermann/agent-system -p -s '*'
 ```
 
-Mount [knowledge-modules](https://github.com/luca-bettermann/knowledge-modules) in your vault first, as its README says: it defines the module format the `obsidian` seam points to. Then run the harness setup (`.agents/skills/harness/setup.md`) and name the bucket seams in the Buckets block, for example:
+Mount knowledge-modules in your vault first, as its README says; the `obsidian` seam points to it. Then run the harness setup (`.agents/skills/harness/setup.md`) and name the bucket seams in the Buckets block, for example:
 
 ```
 ## Buckets
@@ -44,15 +46,11 @@ To upgrade, run `npx skills@1.11.0 update -p --source luca-bettermann/agent-syst
 
 agent-system adds one level above the harness's ticket:
 
-- An **issue** is the ticket: the largest result one agent session can finish and you can accept on its own, with as many acceptance criteria as it needs. The session plans its parts as vertical slices and may hand them to subagents; an issue is never split into sub-issues.
-- A **project** groups issues toward one longstanding goal. Its own goal and criteria live in the Linear project, and it has a branch `project/<slug>` in each repository it touches.
+- An **issue** is the ticket. It merges into its project's branch **automatically**, once its verdict is ready.
+- A **project** groups issues toward one goal, with its own criteria and a branch in each repository it touches.
+- Whatever merges into `main`, a project or an issue that stands alone, is **accepted by you**.
 
-Acceptance follows the target branch, as a rule you set:
-
-- an issue that belongs to a project merges into the project branch **automatically**, once its verdict is ready;
-- whatever merges into `main` (a project, or an issue that stands alone) is **accepted by you**, after `verify` checks it; for a project, against its goal and criteria, with its issues' verdicts as evidence. While a result only you can give is pending, the request stays a draft.
-
-Whoever closes an issue or project removes what it created, whatever the result ([`linear`](skills/linear/SKILL.md), Created resources); a project branch goes only after its merge or the project's cancellation.
+[`linear`](skills/linear/SKILL.md) says what an issue and a project are and how they close; [`git`](skills/git/SKILL.md) how they branch and merge.
 
 ## Bucket seams
 
@@ -72,11 +70,10 @@ Loaded with the skill they extend.
 | --- | --- | --- |
 | [`required-checks`](skills/required-checks/SKILL.md) | `scope` | The checks an issue must carry: kept behaviour, budgets, runtime checks, the agreed mock-up. |
 | [`engineering`](skills/engineering/SKILL.md) | `implement` | The order for weighing debt, parts as vertical slices, tests, settings, logs, messages, effects in the world. |
-| [`frontend`](skills/frontend/SKILL.md) | `implement` | Rules for browser interfaces: screenshots, quiet UI, components and tokens, times, loading, checks. |
 | [`design-report`](skills/design-report/SKILL.md) | `scope` `distill` | The visual page for sign-off while scoping, then its text and SVGs moved into Linear and Knowledge. |
 | [`adr`](skills/adr/SKILL.md) | `implement` `audit` `distill` | Which decisions about Source become ADRs, where and in what form. |
 | [`deep-modules`](skills/deep-modules/SKILL.md) | `audit` | Module depth: hotspots, the deletion test, structure metrics, design it twice. |
-| [`bug-history`](skills/bug-history/SKILL.md) | `audit` | Past bugs grouped by cause, each source fix weighed by least debt. |
+| [`bug-history`](skills/bug-history/SKILL.md) | `audit` | Past bugs grouped by cause, each cause taken through `diagnose`. |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | `retro` | How to write skills, seams and always-loaded instructions. |
 
 ## Extras
@@ -87,9 +84,10 @@ Skills you call by name or that match by their description.
 | --- | --- |
 | [`writing`](skills/writing/SKILL.md) | Rules for text people read, and for scientific manuscripts. |
 | [`research`](skills/research/SKILL.md) | Answer from Knowledge, then primary sources, then `distill`. |
-| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Reproduce, find the cause, and decide whether to fix it at its source. |
+| [`diagnose`](skills/diagnose/SKILL.md) | Reproduce, find the cause, and decide whether to fix it at its source. |
 | [`prototype`](skills/prototype/SKILL.md) | A throwaway prototype that answers one logic or UI question. |
-| [`coordinating`](skills/coordinating/SKILL.md) | Rules for a coordinator running other agents. |
+| [`frontend`](skills/frontend/SKILL.md) | Rules for browser interfaces: screenshots, quiet UI, components and tokens, times, loading, checks. |
+| [`coordination`](skills/coordination/SKILL.md) | Rules for a coordinator running other agents. |
 
 ## Change a skill
 
@@ -101,6 +99,22 @@ echo '{"hook_event_name":"PostToolUse","tool_name":"Skill","tool_input":{"skill"
 ```
 
 A bucket seam shows in the `session` output, a workflow seam in the `skill` output for each skill it extends (name it in place of `implement`). Check that no warning shows and the changed text appears once, then remove the temporary folder.
+
+Names tell the kind: a verb is a procedure you call, a tool's name a bucket seam, any other noun a set of rules.
+
+## Decisions
+
+Choices whose reason the skills don't show, and what was dropped. A changed decision replaces its line here; Git keeps the old one.
+
+- **This README is the catalogue and the record**; there is no `docs/` folder, since every skill explains itself.
+- **The command guard refuses; it doesn't ask.** It first asked, but Codex ignores "ask" from a hook. A person who wants the command runs it themselves.
+- **No pipeline gate.** A job counts only when it is one of the issue's checks; otherwise a green pipeline would stand in for proof.
+- **Retired is Linear's archive**, with no extra state: `distill` retires long before a one-year auto-archive does.
+- **A design report's SVG file is its source.** Linear renders an uploaded `.svg`; inline SVG is stored as text.
+- **`deep-modules` measures the import graph with existing tools.** The numbers carried past restructures; automatic clusters didn't.
+- **`frontend` is an extra**, read when a build touches a browser interface, so that other builds don't load it.
+- **No limits on parallel agents in `coordination`.** They depend on the place, so its own seam sets them.
+- **Dropped:** `handoff` and `wizard`; `tdd` and `slices` as skills of their own (in `engineering`); a glossary file format; an index generator (it overwrote written landing pages).
 
 ## Sources
 
