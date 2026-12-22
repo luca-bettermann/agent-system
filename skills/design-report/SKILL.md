@@ -27,6 +27,6 @@ labelled arrows, a caption, readable on light and dark backgrounds. On the
 page, embed it inline; in Linear, upload the same file and insert it as an
 image. To change a diagram, edit the SVG and replace it.
 
-The ticket keeps the criteria, rulings and long reasoning. Quote each
-sign-off in the ticket's log. When the ticket closes, `distill` moves what
+Where there is a ticket, it keeps the criteria, rulings and long reasoning,
+and its log quotes each sign-off. When the ticket closes, `distill` moves what
 lasts, text and SVGs, into the concept's page in Knowledge.

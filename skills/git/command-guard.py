@@ -21,6 +21,7 @@ def commands(text):
     """The simple commands of a command line, each a list of words."""
     text = re.sub(r'''^(.*)<<-?\s*(['"]?)(\w+)\2(.*)\n((?:.*\n)*?)\s*\3$''', heredoc, text, flags=re.M)
     text = re.sub(r'(?<=[^\s;|&()])#', '_', text.replace('\\\n', ' '))  # shlex would start a comment inside a word
+    text = re.sub(r'(?<![^\s;|&()])\d+(?=[<>])', '', text)  # the descriptor of a redirection is no word
     lex = shlex.shlex(text.replace('\n', '\n\n'), posix=True, punctuation_chars=';|&()<>`\n')  # a comment takes one newline
     lex.whitespace, lex.whitespace_split = ' \t\r', True
     try:
@@ -88,11 +89,11 @@ CASES = {
            'timeout --signal=KILL 5 killall x', '/usr/bin/timeout 5 pkill x', 'kill 0', 'kill -9 0', 'kill 12 0', 'kill 00',
            'kill -TERM -1234', 'kill -9 -- -1', 'kill "$(pgrep foo)"', 'echo "$(pkill x)"', 'bash -c "cd x; pkill y"', ['bash', '-lc', 'pkill x'],
            'cd x\npkill y', "ls # don't\npkill x # it's", 'echo a#b; pkill x', "cat <<EOF\ndon't\nEOF\npkill x; echo 'a'",
-           'bash <<EOF\npkill x\nEOF', '{ pkill x; }', 'echo > log; pkill x', 'kill 12 > log $PID', "echo don't; pkill x"],
+           'bash <<EOF\npkill x\nEOF', '{ pkill x; }', 'echo > log; pkill x', 'kill 12 > log $PID', '2>/dev/null kill 0', 'kill 0 2>&1', "echo don't; pkill x"],
     STASH: ['git stash', 'git stash push', 'git stash -u', 'git stash save wip', 'git stash push -m wip', 'git stash push -u',
             'git stash push --', 'git -C /x stash', 'cd x && git stash', 'git stash --include-untracked', 'git stash push -m wip --',
             'git stash push -m "wip -- a"', "git stash push -m 'wip -- a'", 'git stash push -m "wip" --', 'git stash save "a -- b"',
-            'git stash save -- file', ['git', 'stash', 'push', '-m', 'wip -- a'], 'git -C "/project folder" stash'],
+            'git stash save -- file', 'git stash 2>&1', 'git stash push -- 2>/dev/null', ['git', 'stash', 'push', '-m', 'wip -- a'], 'git -C "/project folder" stash'],
     None: ['kill 1234', 'kill -9 1234', 'kill -TERM 12 34', 'kill -s TERM 1234', 'kill -l', 'kill 12 2>/dev/null', 'kill 12 2>&1',
            'kill -0 12', 'kill -- 12', 'timeout 5 kill 12', 'timeout -k 1 5 make', 'git stash push -- a b', 'git stash push -m wip -- a',
            'git stash push -u -- a', 'git stash push --include-untracked -- a', 'git -C /x stash push -- a', 'timeout 5 git stash push -- a',

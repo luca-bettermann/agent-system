@@ -57,7 +57,7 @@ touches; its first merged issue opens the draft request
 ## When the ticket closes
 Close a request that was not merged, with the ticket's reason; it keeps
 the pushed commits. Then remove the worktree and the branch, local and
-remote. A project branch goes only once its request into main is merged.
-To cancel a project, first retarget what moved to another project, then
+remote. A project branch goes once its request into main is merged.
+To cancel a project instead, first retarget what moved to another project, then
 close its requests and remove its branches and worktrees in every
 repository, also a branch that never had a request.
