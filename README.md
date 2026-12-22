@@ -60,7 +60,7 @@ Picked by the Buckets block; each fills its bucket's slots.
 | --- | --- | --- |
 | [`obsidian`](skills/obsidian/SKILL.md) | Knowledge | How a vault mounts knowledge modules, where to enter, and that each module's own rules win. |
 | [`linear`](skills/linear/SKILL.md) | Tasks | How issues, projects and their states map onto Linear, who closes them, and when what an agent creates is removed. |
-| [`git`](skills/git/SKILL.md) | Source | How a branch and its pull or merge request carry a change request, who merges, what goes when the ticket closes, and the Git rules. |
+| [`git`](skills/git/SKILL.md) | Source | How a branch and its pull or merge request carry a change request, who merges, what goes when the ticket closes, and the Git rules. Its folder holds `command-guard.sh`, a `PreToolUse` hook that refuses kills by pattern and a bare `git stash`; register it as `sh <folder>/.agents/skills/git/command-guard.sh` (needs `jq`). |
 
 ## Workflow seams
 
