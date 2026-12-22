@@ -1,25 +1,22 @@
 ---
 name: obsidian
 description: >-
-  Knowledge seam for an Obsidian vault of Markdown pages: the index entry
-  point and how pages and references are kept.
+  Knowledge seam for a vault of knowledge modules: the root module, the
+  modules it mounts, the entry point and whose rules hold where.
 license: MIT
 ---
 
-# Markdown knowledge base
+# Knowledge modules
 
-A folder's own schema (its `AGENTS.md`, `CLAUDE.md` or `CONTRIBUTING.md`)
-wins over this seam.
+Knowledge is a set of modules: Git repositories of Markdown pages, each
+with its own rules in its `AGENTS.md`. The vault the Knowledge line names
+is the root module; it mounts the others as folders listed in its
+`modules.repos`. Format, mounting and promotion:
+`knowledge-modules/index.md`.
+
+Before reading or writing in a module, read its `AGENTS.md`; it wins over
+this seam. Write into a module only through the flow it names.
 
 ## Name: entry point
 
-The index page the Knowledge line names. Each folder's `index.md` lists
-its pages with their descriptions; where the folder has an index
-generator, run it after a change.
-
-## Pages
-
-- Frontmatter holds only `description`: what the page answers.
-- Wikilinks; a topic is a page, never a tag.
-- A reference kept as received is one file in the references folder;
-  figures sit in the attachments folder.
+The root's `index.md`, then `<module>/index.md` of each mounted module.

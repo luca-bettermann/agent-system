@@ -11,13 +11,16 @@ metadata:
 # Design report
 
 A visual report that lets a person see a proposal and sign it off. While
-scoping, ask the person whether the design can be mapped out; for almost
-any project or issue it can. Then it is a published page, edited in place.
+scoping, propose one unless the design can't be drawn; the person decides.
+It is a published page, edited in place.
 Once the tickets are cut, its text and SVGs move into a Linear document on
-the project or ticket, and the page is deleted. In order, briefly: the
-problem; the design as a diagram with its parts and owners; each change
-with where it lands (architecture changes marked); the alternatives with
-the reason each lost; the plan and what is unchecked; the open decisions.
+the project or ticket, and the page is deleted once they show there. When
+scoping ends without tickets, the page is deleted.
+
+In order, briefly: the problem; the design as a diagram with its parts and
+owners; each change with where it lands (architecture changes marked); the
+alternatives with the reason each lost; the plan and what is unchecked;
+the open decisions.
 
 Draw each diagram as an SVG file, written directly: one claim each,
 labelled arrows, a caption, readable on light and dark backgrounds. On the

@@ -20,5 +20,5 @@ Throwaway code that answers one question, stated at its top.
 It lives beside the code it is for and is never offered for acceptance.
 Done when the question and its answer are in the log of the ticket it
 serves, or of a new backlog ticket. The decision enters Source rebuilt in
-that ticket's change request; the prototype is removed with the last
-ticket it serves.
+that ticket's change request; the prototype is removed when the ticket
+whose question it answered closes.

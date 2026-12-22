@@ -1,11 +1,9 @@
 ---
 name: frontend
 description: >-
-  How browser interfaces are designed, built and checked. Extends
-  implement.
+  Rules for browser interfaces. Use when designing, building, testing or
+  reviewing any web UI.
 license: MIT
-metadata:
-  extends: implement
 ---
 
 # Frontend
